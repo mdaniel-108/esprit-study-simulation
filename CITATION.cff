@@ -6,6 +6,6 @@ abstract: "Precision and power simulation for the ESPRIT study."
 authors:
   - family-names: Muepu
     given-names: "Daniel M."
-date-released: 2026-11-06
+date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/mdaniel-108/esprit-study-simulation"

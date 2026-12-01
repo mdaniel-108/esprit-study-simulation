@@ -1,6 +1,6 @@
 # ESPRIT study simulation
 
-Precision and power simulation for the study in the FWF ESPRIT proposal *From Interaction to Understanding: Measuring and Shaping How Learners Learn with AI* (TU Graz, Educational Technology), Section 4.2.
+Precision and power simulation for the study in the FWF ESPRIT proposal *Producing First, Verifying Better? Generative and Worked-Example Accounts of How Learners Detect AI Errors* (TU Graz, Educational Technology), Section 4.2. The proposal was earlier titled *From Interaction to Understanding: Measuring and Shaping How Learners Learn with AI*.
 
 The study compares two AI assistance policies, **explanation-first** and **guided inquiry**, across six MOOC learning activities. In the preferred within-learner design, each learner receives each policy on three of the six activities. A by-learner design, in which each learner receives one policy throughout, is simulated for comparison.
 
@@ -36,7 +36,12 @@ results/proposal_table.md        table for Section 4.2 of the proposal
 results/figure_power_uptake.png  power by assistant uptake (Figure 2 of the proposal)
 results/run_info.json            seed, replications, number of configurations
 results/check_20000/             results.csv and run_info.json from the extended check with 20,000 replications
+verification_sdt/                power of the two primary tests: verification sensitivity (H2) and concept scores (H3)
 ```
+
+## Verification sensitivity and the two primary tests
+
+`verification_sdt/` simulates the primary verification outcome together with concept scores in the same learners. H2 is tested on verification sensitivity with an item-level signal-detection model, and H2 and H3 are tested with a fallback procedure (H2 at .04; H3 at .05 if H2 is rejected, otherwise at .01). See `verification_sdt/README.md` for the model, commands and results.
 
 ## Data-generating model
 
