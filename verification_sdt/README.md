@@ -14,6 +14,7 @@ Run from this folder, with the packages in `../requirements.txt`:
 
     python sdt_power.py --reps 2000                                   # -> results_sdt.csv (144 cells)
     python sdt_power.py --calibration --reps 20000 --out results_calibration.csv
+    python mdes.py --reps 2000                                        # -> results_mdes.csv
 
 The docstring of `sdt_power.py` gives the model. Its design, dropout hazard, scenarios and concept-score model are those of `../simulate.py`. The base rates are 50% detection of flawed items and 70% acceptance of correct items. A sensitivity effect of θ = 0.84 (probit scale) corresponds to an odds ratio of 2 on both flawed and correct items.
 
@@ -30,10 +31,16 @@ Ranges are over low and high heterogeneity: criterion SD 0.5 or 0.8, concept ICC
 
 Under the fallback procedure, H2 is tested at .04. With 4 items, its power is 0.97–0.99 at θ = 0.84 with full uptake, 0.76–0.85 at 70% uptake, and 0.65–0.77 at θ = 0.5 with full uptake (column `h2_sens_a04`).
 
+## Minimum detectable effect
+`python mdes.py --reps 2000` writes `results_mdes.csv`. It covers the moderate scenario with H2 at α = .04, over a grid of θ from 0.3 to 1.2. The smallest θ detectable with 80% power, interpolated, is:
+- 4 items: 0.54–0.59 at full uptake and 0.78–0.88 at 70% uptake;
+- 2 items: 0.75–0.87 at full uptake and 1.14 or more at 70% uptake.
+
 ## Calibration
 Moderate scenario, 20,000 replications per cell:
-- With no effect, the sensitivity test rejected 4.8–5.3% of the time, and either procedure made a false rejection 4.8–5.3% of the time.
-- With a pure criterion shift (λ = 0.5, θ = 0), the sensitivity test rejected 4.9–5.4% of the time. So a general tendency to reject AI output is not mistaken for better discrimination.
+- With no effect, the sensitivity test at α = .05 rejected 4.8–5.3% of the time, and either procedure made a false rejection 4.8–5.3% of the time.
+- With a pure criterion shift (λ = 0.5, θ = 0), the sensitivity test at α = .05 rejected 4.9–5.4% of the time. So a general tendency to reject AI output is not mistaken for better discrimination.
+- At α = .04 (the level used in the fallback procedure), the sensitivity test rejected 3.9–4.3% of the time with no effect and 3.9–4.4% under a pure criterion shift (column `h2_sens_a04`).
 
 The concept test alone at α = .05 (d = 0.3) reaches 0.79–0.92 at full uptake, which is consistent with `../results/results.md`.
 
